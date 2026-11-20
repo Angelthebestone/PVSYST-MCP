@@ -1,9 +1,10 @@
 """Reading every tab of an open window into one entry of the tab inventory.
 
-`leer_pagina` reads the tab on screen, `inventariar` walks the tabs of the window and
-records the error of every tab PVsyst vetoes, and `fusionar` with `volcar` put the
-entry into `docs/gui_inventario_pestanas.json`; `tools/mapa_desde_inventario.py`
-regenerates the map from it.
+`leer_pagina` reads the tab on screen, `inventariar` walks the tabs of the window,
+the nested sheets of each tab among them, and records the error of every tab
+PVsyst vetoes, and `fusionar` with `volcar` put the entry into
+`docs/gui_inventario_pestanas.json`; `tools/mapa_desde_inventario.py` regenerates
+the map from it.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import json
 
 from medir_cliente import Cliente, Json
+from medir_subhojas import subhojas_por_pestana
 from medir_ventanas import _dormir, _error_de, _responder, ventanas
 
 CLASES_ROTULO = ("TTabSheet", "TGroupBox", "TRadioGroup")
@@ -78,14 +80,77 @@ def _no_es_pagina(respuesta: Json) -> bool:
     return "out of range" in texto and "tab pages" in texto
 
 
+def _subhojas_de(c: Cliente, clase: str, errores: list[Json]) -> dict[str, list[str]]:
+    """The nested sheets of each tab, from the one inventory of the window.
+
+    An inventory that fails leaves every tab without nested sheets and says so: the
+    plain pages of the window are still a measurement, the nested ones are not.
+    """
+    r = c.tool("gui_observar", {"que": "inventario", "ventana": clase})
+    if r.get("error") or r.get("jsonrpc_error"):
+        errores.append({"indice": None, "pestana": None, "texto": str(r)[:300]})
+        return {}
+    return subhojas_por_pestana(r.get("controles") or [])
+
+
+def _pagina(cabecera: Json, medido: Json, subpestana: str | None = None) -> Json:
+    """A page of the inventory: the three lists, and the nested sheet when measured."""
+    pagina = dict(cabecera)
+    if subpestana is not None:
+        pagina["subpestana"] = subpestana
+    for clave in ("campos", "botones", "rotulos"):
+        pagina[clave] = medido[clave]
+    return pagina
+
+
+def _paginas_de(
+    c: Cliente, clase: str, peticion: Json
+) -> tuple[list[Json], list[Json]]:
+    """The pages one tab yields and the failures it raised.
+
+    `peticion` is the tab (`indice`, `pestana`), the page it showed (`medido`) and
+    its `subhojas`. A tab without nested sheets yields that one page; a tab with
+    them yields one page per sheet, each read after pressing its name, because the
+    sheet on screen is the last one pressed and not always the first.
+    """
+    subhojas: list[str] = peticion["subhojas"]
+    cabecera = {k: peticion[k] for k in ("indice", "pestana")}
+    if not subhojas:
+        return [_pagina(cabecera, peticion["medido"])], []
+    paginas: list[Json] = []
+    errores: list[Json] = []
+    for subpestana in subhojas:
+        r = c.tool(
+            "gui_actuar",
+            {"accion": "clic_texto", "ventana": clase, "texto": subpestana},
+        )
+        fallo = r.get("error") or r.get("jsonrpc_error")
+        if fallo:
+            # The screen still shows the previous sheet: its fields are not this one's.
+            errores.append(
+                {**cabecera, "subpestana": subpestana, "texto": str(r)[:300]}
+            )
+        _dormir(0.5)
+        _cerrar_dialogos(c, cabecera["indice"], errores)
+        if not fallo:
+            paginas.append(_pagina(cabecera, leer_pagina(c, clase), subpestana))
+    return paginas, errores
+
+
 def inventariar(c: Cliente, clase: str) -> Json:
-    """Every tab of the open window: fields, buttons and captions of the tab."""
-    if c.tool("gui_observar", {"que": "formulario", "ventana": clase}).get("pestanas"):
+    """Every tab of the open window: fields, buttons and captions of the tab.
+
+    A tab that holds nested sheets yields one page per nested sheet, each carrying
+    its `subpestana`; a tab without them yields its one page, as it always did.
+    """
+    f = c.tool("gui_observar", {"que": "formulario", "ventana": clase})
+    nombres = [p["nombre"] for p in f.get("pestanas") or []]
+    if nombres:
         c.tool("gui_actuar", {"accion": "pagina", "ventana": clase, "indice": 0})
         _dormir(0.5)
     base = leer_pagina(c, clase)
-    nombres: list[str] = base["pestanas"]
     errores: list[Json] = []
+    suyas = _subhojas_de(c, clase, errores) if nombres else {}
     pestanas: list[Json] = []
     for i in range(len(nombres) or 1):
         if nombres and i > 0:
@@ -94,24 +159,26 @@ def inventariar(c: Cliente, clase: str) -> Json:
             )
             if _no_es_pagina(r):
                 continue
-            if r.get("error") or r.get("jsonrpc_error"):
+            fallo = r.get("error") or r.get("jsonrpc_error")
+            if fallo:
                 errores.append(
                     {"indice": i, "pestana": nombres[i], "texto": str(r)[:300]}
                 )
-                # The tab did not change: the screen shows another tab's page.
-                _dormir(0.5)
-                _cerrar_dialogos(c, i, errores)
-                continue
+            # A tab that did not change leaves another tab's page on screen.
             _dormir(0.5)
             _cerrar_dialogos(c, i, errores)
-        p = leer_pagina(c, clase) if i > 0 else base
-        pestanas.append(
-            {
-                "indice": i if nombres else None,
-                "pestana": nombres[i] if nombres else None,
-                **{k: p[k] for k in ("campos", "botones", "rotulos")},
-            }
-        )
+            if fallo:
+                continue
+        medido = leer_pagina(c, clase) if i > 0 else base
+        peticion = {
+            "indice": i if nombres else None,
+            "pestana": nombres[i] if nombres else None,
+            "medido": medido,
+            "subhojas": suyas.get(nombres[i], []) if nombres else [],
+        }
+        paginas, fallos = _paginas_de(c, clase, peticion)
+        pestanas.extend(paginas)
+        errores.extend(fallos)
     if nombres:
         c.tool("gui_actuar", {"accion": "pagina", "ventana": clase, "indice": 0})
     return {

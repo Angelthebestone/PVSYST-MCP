@@ -353,6 +353,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `que`, and a `campos` that names no field or is not a list of names is refused instead of leaving every
   item empty. Without `campos` the answer is the one it was, and `detalle` keeps its meaning: the fields are projected
   before the lists are cut to 13, 50 or all.
+- **`tools/medir_inventario.py` records one page per nested sheet of a tab, carrying `subpestana`.**
+  `que:formulario` reads only the sheet on screen, so a tab whose own `TPageControl` holds more sheets
+  (`TPVModuleForm`: «Parámetros del modelo» → «Parámetros secundarios», «Degradación», «IAM
+  personalizado») lost every sub-sheet but the visible one. One `gui_observar que:inventario` per window
+  now says, from its flat control list, which tabs hold a page control of their own and which sheets it
+  holds (`tools/medir_subhojas.py`, pure and tested against the measured handle hierarchy); each sheet is
+  then pressed by name with its main tab selected and read with `que:formulario`, the sheet shown by
+  default included, because which one is visible is not assumed. A page with `subpestana` is a real
+  reading of that sheet and not the visible one repeated, and a press that fails lands in `errores` with
+  its `subpestana` instead of becoming a page. A tab without nested sheets keeps its one page, with the
+  same keys and no `subpestana`. Only one level is read: a nested sheet that holds a page control of its
+  own («Curva I/V medida» → «Modelo», «I/V medido») is one page, as before. A page still carries the
+  whole form's `botones`, so a `--botones` run meets that list once per nested sheet and its 40-press cap
+  runs out sooner; what is pressed and how is unchanged. `docs/gui_inventario_pestanas.json` is not
+  re-measured here: no live PVsyst run was spent, so no page of `docs/gui_mapa.json` changes yet.
 - **`tools/mapa_desde_inventario.py` copies the nested sheets of a tab into the map as `subpestana`.**
   A page whose inventory entry names a sub-sheet (`TPVModuleForm`, «Parámetros del modelo» →
   «Degradación», «IAM personalizado») carries it right after `pestana`, repeats the `indice_pestana` of

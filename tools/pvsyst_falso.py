@@ -58,6 +58,11 @@ def propiedad_de(*nombres: str) -> Propiedad:
     return propiedad
 
 
+def control(clase: str, hwnd: str, parent: str | None, texto: str = "") -> Json:
+    """One row of `que:inventario`: the flat list of windows of the form."""
+    return {"clase": clase, "hwnd": hwnd, "parent": parent, "texto": texto}
+
+
 def objetivo_de(
     clave: str, cadena: str = "a", propiedad: Propiedad | None = None
 ) -> Objetivo:
@@ -142,6 +147,11 @@ class PVsystFalso:
         # The `que` of a read or the `accion` of an action whose answer is a JSON-RPC
         # failure instead of a result: what `ClienteMcp` builds from `{"error": ...}`.
         self.jsonrpc: set[str] = set()
+        # What `que:inventario` answers per window class; nothing measured otherwise.
+        self.inventarios: dict[str, Json] = {}
+        # Page a nested sheet shows when its name is pressed, by its caption: the main
+        # tabs keep their own indices, so a test lays those pages out after them.
+        self.subhojas: dict[str, int] = {}
 
     def tool(self, nombre: str, a: Json) -> Json:
         self.acciones.append(a.get("accion", ""))
@@ -157,6 +167,8 @@ class PVsystFalso:
                 return {"windows": list(self.abiertas)}
             if a["ventana"] in self.ilegibles:
                 return {"error": f"Window '{a['ventana']}' not found"}
+            if a["que"] == "inventario":
+                return self.inventarios.get(a["ventana"], {"controles": []})
             f = self.formularios[a["ventana"]]
             pag = f["paginas"][self.pagina.get(a["ventana"], 0)]
             return {
@@ -210,6 +222,9 @@ class PVsystFalso:
             # A click the server refused does nothing.
             if "error" in efecto:
                 return respuesta_de_clic(efecto)
+            if a["texto"] in self.subhojas:
+                self.pagina[a["ventana"]] = self.subhojas[a["texto"]]
+                return {}
             if "abre" in efecto:
                 self.abiertas.append({"class": efecto["abre"], "title": "t"})
             cierra = efecto.get("cierra", a["ventana"])
