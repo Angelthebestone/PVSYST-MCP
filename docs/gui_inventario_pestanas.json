@@ -3763,15 +3763,18 @@
     "botones": [
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -3976,15 +3979,18 @@
     "botones": [
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -4017,52 +4023,60 @@
    {
     "indice": 2,
     "pestana": "Parámetros del modelo",
+    "subpestana": "RDerivacón expon.",
     "campos": [
      {
-      "clase": "TRadioButton",
-      "etiqueta": "Efic. rel.",
-      "etiqueta_fuente": "window_text",
-      "marcado": false,
-      "habilitado": true
+      "clase": "TUpDown",
+      "etiqueta": "Derivación R",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
      },
      {
-      "clase": "TRadioButton",
-      "etiqueta": "Curva P/V",
-      "etiqueta_fuente": "window_text",
-      "marcado": false,
-      "habilitado": true
+      "clase": "TUpDown",
+      "etiqueta": "Gincid",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
      },
      {
-      "clase": "TRadioButton",
-      "etiqueta": "Curva I/V",
-      "etiqueta_fuente": "window_text",
-      "marcado": true,
-      "habilitado": true
+      "clase": "TEdit",
+      "etiqueta": "Derivación R",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "Gincid",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
      },
      {
       "clase": "TCheckBox",
-      "etiqueta": "ohm",
+      "etiqueta": "Parámetro exponencial",
       "etiqueta_fuente": "ocr",
       "marcado": true,
       "habilitado": true
      },
      {
       "clase": "TCheckBox",
-      "etiqueta": "ohm",
+      "etiqueta": "Rderivación en Ginc = O",
       "etiqueta_fuente": "ocr",
-      "marcado": false,
+      "marcado": true,
       "habilitado": true
      },
      {
       "clase": "TEdit",
-      "etiqueta": "s",
+      "etiqueta": "Parámetro exponencial",
       "etiqueta_fuente": "ocr",
       "marcado": null,
       "habilitado": true
      },
      {
       "clase": "TEdit",
-      "etiqueta": "Rder",
+      "etiqueta": "Rderivación en Ginc = O",
       "etiqueta_fuente": "ocr",
       "marcado": null,
       "habilitado": true
@@ -4071,23 +4085,33 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Mostrar optimización",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Ajuste",
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -4097,21 +4121,22 @@
      ],
      [
       "TTabSheet",
-      "Rderivación - Rserie"
+      "RDerivacón expon."
      ],
      [
       "TGroupBox",
-      "Gráfico"
+      "Herramienta de ajuste para valores Rsh conocidos"
      ],
      [
       "TGroupBox",
-      "Parámetros básicos del modelo"
+      "Rderivacón exponencial"
      ]
     ]
    },
    {
     "indice": 3,
     "pestana": "Datos adicionales",
+    "subpestana": "Parámetros secundarios",
     "campos": [
      {
       "clase": "TEdit",
@@ -4201,23 +4226,28 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Mostrar optimización",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -4244,8 +4274,284 @@
     ]
    },
    {
+    "indice": 3,
+    "pestana": "Datos adicionales",
+    "subpestana": "Degradación",
+    "campos": [
+     {
+      "clase": "TUpDown",
+      "etiqueta": "Reparto de la degradación de Imp",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": true
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "Reparto de la degradación de Imp",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": true
+     },
+     {
+      "clase": "TUpDown",
+      "etiqueta": "Factor de degradación global del Pmpp",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": true
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "Factor de degradación global del Pmpp",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": true
+     }
+    ],
+    "botones": [
+     {
+      "texto": "Copiar a la tabla",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Imprimir",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Mostrar optimización",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "OK",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Cancelar",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Aplicar",
+      "habilitado": false,
+      "origen": null
+     }
+    ],
+    "rotulos": [
+     [
+      "TTabSheet",
+      "Datos adicionales"
+     ],
+     [
+      "TTabSheet",
+      "Degradación"
+     ],
+     [
+      "TGroupBox",
+      "Obtener un módulo FV degradado"
+     ]
+    ]
+   },
+   {
+    "indice": 3,
+    "pestana": "Datos adicionales",
+    "subpestana": "IAM personalizado",
+    "campos": [
+     {
+      "clase": "TCheckBox",
+      "etiqueta": "Parametriz. ASHRAE",
+      "etiqueta_fuente": "window_text",
+      "marcado": false,
+      "habilitado": true
+     },
+     {
+      "clase": "TCheckBox",
+      "etiqueta": "Fresnel, vidrio normal",
+      "etiqueta_fuente": "window_text",
+      "marcado": false,
+      "habilitado": true
+     },
+     {
+      "clase": "TCheckBox",
+      "etiqueta": "Fresnel, revestimiento AR",
+      "etiqueta_fuente": "window_text",
+      "marcado": true,
+      "habilitado": true
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "6",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "6",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "5",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "5",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "4",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "4",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "3",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "3",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "2",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "2",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "1",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TEdit",
+      "etiqueta": "1",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": false
+     },
+     {
+      "clase": "TRadioButton",
+      "etiqueta": "Predefinido",
+      "etiqueta_fuente": "window_text",
+      "marcado": true,
+      "habilitado": true
+     },
+     {
+      "clase": "TComboBox",
+      "etiqueta": "Superficie frontal",
+      "etiqueta_fuente": "ocr",
+      "marcado": null,
+      "habilitado": true
+     },
+     {
+      "clase": "TRadioButton",
+      "etiqueta": "Perfil definido por el usuario",
+      "etiqueta_fuente": "window_text",
+      "marcado": false,
+      "habilitado": true
+     },
+     {
+      "clase": "TRadioButton",
+      "etiqueta": "Modelo ASHRAE",
+      "etiqueta_fuente": "window_text",
+      "marcado": false,
+      "habilitado": true
+     }
+    ],
+    "botones": [
+     {
+      "texto": "Copiar a la tabla",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Imprimir",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Mostrar optimización",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "OK",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Cancelar",
+      "habilitado": true,
+      "origen": null
+     },
+     {
+      "texto": "Eliminar",
+      "habilitado": true,
+      "origen": null
+     }
+    ],
+    "rotulos": [
+     [
+      "TTabSheet",
+      "Datos adicionales"
+     ],
+     [
+      "TTabSheet",
+      "IAM personalizado"
+     ],
+     [
+      "TGroupBox",
+      "Mostrar en el gráfico"
+     ],
+     [
+      "TGroupBox",
+      "Puntos"
+     ],
+     [
+      "TGroupBox",
+      "Efecto ángulo de incidencia"
+     ]
+    ]
+   },
+   {
     "indice": 4,
     "pestana": "Measured Data",
+    "subpestana": "Datos medidos con poca luz",
     "campos": [
      {
       "clase": "TEdit",
@@ -4349,43 +4655,53 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Mostrar optimización",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Linealizar Isc/G",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Optimizar Rs",
-      "habilitado": false
+      "habilitado": false,
+      "origen": null
      },
      {
       "texto": "Pegar desde Excel",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Eliminar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Añadir punto",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -4528,27 +4844,33 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Mostrar optimización",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Tasas",
-      "habilitado": false
+      "habilitado": false,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -4571,7 +4893,25 @@
     ]
    }
   ],
-  "errores": []
+  "errores": [],
+  "sin_leer": [
+   {
+    "pestana": "Parámetros del modelo",
+    "subpestana": "Parám. explícitos"
+   },
+   {
+    "pestana": "Parámetros del modelo",
+    "subpestana": "Factores de utilización CFV"
+   },
+   {
+    "pestana": "Parámetros del modelo",
+    "subpestana": "Corrección espectral"
+   },
+   {
+    "pestana": "Measured Data",
+    "subpestana": "Curva I/V medida"
+   }
+  ]
  },
  "TGridInverterForm": {
   "ventana": "TGridInverterForm",
@@ -4795,19 +5135,23 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -4943,19 +5287,23 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -5252,19 +5600,23 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -5347,7 +5699,7 @@
      },
      {
       "clase": "TEdit",
-      "etiqueta": "22.0 kWca",
+      "etiqueta": "27.5 kWca",
       "etiqueta_fuente": "ocr",
       "marcado": null,
       "habilitado": false
@@ -5419,19 +5771,23 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -5538,19 +5894,23 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [
@@ -5697,23 +6057,28 @@
     "botones": [
      {
       "texto": "Copiar a la tabla",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Tasas",
-      "habilitado": false
+      "habilitado": false,
+      "origen": null
      },
      {
       "texto": "Imprimir",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "Cancelar",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      },
      {
       "texto": "OK",
-      "habilitado": true
+      "habilitado": true,
+      "origen": null
      }
     ],
     "rotulos": [

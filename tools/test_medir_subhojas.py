@@ -6,8 +6,9 @@ reads only the sheet on screen, so `inventariar` presses each nested sheet by na
 and records one page per sheet; a tab without them keeps its one page.
 """
 
+from mapa_desde_inventario import _instancia
 from medir_cliente import Json
-from medir_inventario import inventariar
+from medir_inventario import fusionar, inventariar
 from medir_subhojas import subhojas_por_pestana
 
 # pytest finds the autouse fixture through this import; the tests never call it.
@@ -97,7 +98,7 @@ def test_a_tab_without_nested_sheets_keeps_its_page_as_it_was() -> None:
     assert [x["etiqueta"] for x in comercial["campos"]] == ["precio"]
 
 
-def test_a_nested_sheet_that_does_not_open_is_an_error_and_no_page() -> None:
+def test_a_nested_sheet_that_does_not_open_is_a_gap_and_not_an_error() -> None:
     c = modulo()
     c.botones = {SUBHOJAS[2]: {"error": "the caption is not on screen"}}
 
@@ -108,10 +109,12 @@ def test_a_nested_sheet_that_does_not_open_is_an_error_and_no_page() -> None:
         SUBHOJAS[1],
         None,
     ]
-    (error,) = [e for e in r["errores"] if "subpestana" in e]
-    assert error["indice"] == 0 and error["pestana"] == PRINCIPAL
-    assert error["subpestana"] == SUBHOJAS[2]
-    assert "not on screen" in error["texto"]
+    assert r["errores"] == []
+    assert r["sin_leer"] == [{"pestana": PRINCIPAL, "subpestana": SUBHOJAS[2]}]
+
+
+def test_a_window_with_every_sheet_read_has_no_sin_leer_key() -> None:
+    assert "sin_leer" not in inventariar(modulo(), FORM)
 
 
 def test_only_one_level_of_nested_sheets_is_read() -> None:
@@ -130,3 +133,20 @@ def test_only_one_level_of_nested_sheets_is_read() -> None:
 
 def test_the_sheets_of_a_tab_are_the_ones_of_its_own_page_control() -> None:
     assert subhojas_por_pestana(controles_de_la_ventana()) == {PRINCIPAL: SUBHOJAS}
+
+
+def test_fusionar_keeps_the_gaps_and_the_map_names_them() -> None:
+    medida = inventariar(modulo_con_hueco(), FORM)
+    inventario: Json = {}
+
+    fusionar(inventario, "TPV", medida)
+
+    assert inventario["TPV"]["sin_leer"] == medida["sin_leer"]
+    instancia = _instancia(inventario["TPV"], "t", "a", {}, "e")
+    assert instancia["subpestanas_sin_leer"] == [f"{PRINCIPAL} > {SUBHOJAS[2]}"]
+
+
+def modulo_con_hueco() -> PVsystFalso:
+    c = modulo()
+    c.botones = {SUBHOJAS[2]: {"error": "the caption is not on screen"}}
+    return c

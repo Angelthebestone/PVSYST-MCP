@@ -9,7 +9,8 @@ import pytest
 import medir_gui
 from medir_gui import main
 from medir_inventario import ErrorMedicion, inventariar, leer_pagina, volcar
-from pvsyst_falso import PVsystFalso, botones_de, formulario
+from medir_objetivo import medir
+from pvsyst_falso import PVsystFalso, botones_de, formulario, objetivo_de
 
 # pytest finds the autouse fixture through this import; the tests never call it.
 from pvsyst_falso import sin_esperas  # noqa: F401
@@ -278,3 +279,24 @@ def test_a_vetoed_tab_change_saves_no_page_for_that_tab_and_fails(
     assert json.loads((tmp_path / "inventario.json").read_text())["TA"] == {
         "viejo": True
     }
+
+
+def test_medir_runs_the_preludio_after_opening_and_stops_on_its_error() -> None:
+    c = PVsystFalso({"TA": formulario(["uno"])}, {"a": "TA"})
+    llamadas: list[str] = []
+    llamar = c.tool
+
+    def tool(nombre: str, a: dict[str, Any]) -> dict[str, Any]:
+        if a.get("accion") == "rellenar":
+            llamadas.append(a["entidad"])
+            return {"error": "no such entity"} if a["entidad"] == "mala" else {}
+        return llamar(nombre, a)
+
+    c.tool = tool  # type: ignore[method-assign]
+    bueno = objetivo_de("TA", preludio=({"accion": "rellenar", "entidad": "buena"},))
+    malo = objetivo_de("TA", preludio=({"accion": "rellenar", "entidad": "mala"},))
+
+    assert isinstance(medir(c, bueno), dict)
+    r = medir(c, malo)
+    assert isinstance(r, str) and "preludio" in r and "no such entity" in r
+    assert llamadas == ["buena", "mala"]

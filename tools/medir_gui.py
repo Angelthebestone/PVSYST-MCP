@@ -111,6 +111,7 @@ def _objetivos(
             ventana=e["ventana"],
             cadena=e["cadena"],
             propiedad=propiedad,
+            preludio=tuple(e.get("preludio", ())),
         )
         for e in entradas
     ]

@@ -149,7 +149,7 @@ def test_an_inventory_without_subpestanas_writes_no_subpestana() -> None:
     assert [list(p) for p in medido["paginas"]] == [
         ["pestana", "campos", "botones", "rotulos", "sin_rotulo", "indice_pestana"]
     ] * 2
-    assert b"subpestana" not in serializar(nuevo)
+    assert b'"subpestana"' not in serializar(nuevo)
 
 
 @pytest.mark.usefixtures("remedio")

@@ -64,7 +64,10 @@ def control(clase: str, hwnd: str, parent: str | None, texto: str = "") -> Json:
 
 
 def objetivo_de(
-    clave: str, cadena: str = "a", propiedad: Propiedad | None = None
+    clave: str,
+    cadena: str = "a",
+    propiedad: Propiedad | None = None,
+    preludio: tuple[Json, ...] = (),
 ) -> Objetivo:
     """One target of the manifest, as `medir_gui` builds it from its entry."""
     return Objetivo(
@@ -72,6 +75,7 @@ def objetivo_de(
         ventana=clave,
         cadena=cadena,
         propiedad=Propiedad() if propiedad is None else propiedad,
+        preludio=preludio,
     )
 
 

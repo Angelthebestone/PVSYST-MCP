@@ -137,6 +137,24 @@ def _paginas_de(
     return paginas, errores
 
 
+def _medida(titulo: str, clase: str, pestanas: list[Json], errores: list[Json]) -> Json:
+    """The measurement of a window. A nested sheet whose name could not be pressed is
+    a gap of the map and not a failure of the pages that were read: it goes to
+    `sin_leer` (only when there is one) and does not block the merge."""
+    huecos = [e for e in errores if "subpestana" in e]
+    medida: Json = {
+        "ventana": clase,
+        "titulo": titulo,
+        "pestanas": pestanas,
+        "errores": [e for e in errores if "subpestana" not in e],
+    }
+    if huecos:
+        medida["sin_leer"] = [
+            {"pestana": e["pestana"], "subpestana": e["subpestana"]} for e in huecos
+        ]
+    return medida
+
+
 def inventariar(c: Cliente, clase: str) -> Json:
     """Every tab of the open window: fields, buttons and captions of the tab.
 
@@ -181,12 +199,7 @@ def inventariar(c: Cliente, clase: str) -> Json:
         errores.extend(fallos)
     if nombres:
         c.tool("gui_actuar", {"accion": "pagina", "ventana": clase, "indice": 0})
-    return {
-        "ventana": clase,
-        "titulo": base["titulo"],
-        "pestanas": pestanas,
-        "errores": errores,
-    }
+    return _medida(base["titulo"], clase, pestanas, errores)
 
 
 def volcar(datos: Json) -> str:
@@ -212,6 +225,8 @@ def fusionar(inventario: Json, clave: str, medida: Json) -> None:
     entrada = {k: medida[k] for k in ("ventana", "titulo", "pestanas", "errores")}
     if "parado" in medida:
         entrada["parado"] = medida["parado"]
+    if "sin_leer" in medida:
+        entrada["sin_leer"] = medida["sin_leer"]
     if "botones_abren" in medida:
         entrada["botones_abren"] = medida["botones_abren"]
     elif "botones_abren" in anterior and _pestanas(anterior) == _pestanas(medida):

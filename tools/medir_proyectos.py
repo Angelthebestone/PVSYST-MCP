@@ -116,6 +116,7 @@ class Objetivo:
     ventana: str
     cadena: str
     propiedad: Propiedad
+    preludio: tuple[Json, ...] = ()
 
 
 def _proyectos(c: Cliente) -> list[Json]:

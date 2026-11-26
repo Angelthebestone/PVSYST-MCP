@@ -133,8 +133,8 @@ REMEDIOS: dict[str, Remedio] = {
     # only then does the tab `Parámetros del modelo` exist.
     "TPVModuleForm": Remedio(
         estado=(
-            "Módulo nuevo completo en memoria, sin guardar (6 pestañas; "
-            "solo la subpágina visible de cada una)"
+            "Módulo nuevo completo en memoria, sin guardar (6 pestañas; una página "
+            "por subhoja anidada de primer nivel, las ilegibles en subpestanas_sin_leer)"
         )
     ),
     "TGridInverterForm": Remedio(
@@ -319,7 +319,7 @@ def _instancia(
     estado: str,
 ) -> Json:
     pestanas = medida["pestanas"]
-    return {
+    instancia: Json = {
         "titulo": titulo,
         "abierta_con": abierta_con,
         "estado_medido": estado,
@@ -329,6 +329,13 @@ def _instancia(
             for p in pestanas
         ],
     }
+    if medida.get("sin_leer"):
+        # Nested sheets whose name the OCR could not press: the page of each is
+        # missing from `paginas`, and the instance says which ones.
+        instancia["subpestanas_sin_leer"] = [
+            f"{h['pestana']} > {h['subpestana']}" for h in medida["sin_leer"]
+        ]
+    return instancia
 
 
 def _viene_del_inventario(instancia: Json) -> bool:
@@ -418,10 +425,12 @@ ALCANCE = "ALCANCE: "
 # What `gui_actuar accion:pagina` does not reach. Edit it here, in one piece, when the
 # inventory starts to measure the nested sheets.
 ALCANCE_PAGINA = (
-    "`pagina` solo cambia el TPageControl principal: en una ventana con "
-    "hojas anidadas solo se registró la subpágina visible de cada pestaña y sus "
-    "campos son un subconjunto (TPVModuleForm: `que:inventario` lista 17 hojas, 5 "
-    "principales); `pestanas` de `que:formulario` también puede listar una hoja "
+    "`pagina` solo cambia el TPageControl principal: las hojas anidadas se "
+    "recorren con `clic_texto` y solo se midieron en TPVModuleForm (una página por "
+    "subhoja de primer nivel; una subhoja cuyo nombre el OCR no encontró figura en "
+    "`subpestanas_sin_leer` de la instancia y no tiene página; el tercer nivel no "
+    "se lee); en las demás ventanas con hojas anidadas solo se registró la "
+    "subpágina visible de cada pestaña y sus campos son un subconjunto; `pestanas` de `que:formulario` también puede listar una hoja "
     "anidada como si fuera pestaña (TSystemPumpingForm: «Sugerencias de "
     "pre-dimensionamiento», con `pagina 2` fuera de rango). Hay ventanas que vetan el cambio de pestaña hasta que el objeto "
     "está completo (TPVModuleForm, TGridInverterForm); `estado_medido` dice si se "

@@ -25,6 +25,17 @@ def _rechazar(medida: Json) -> str | None:
     return None
 
 
+def _preludio(c: Cliente, objetivo: Objetivo) -> str | None:
+    """Run the optional `preludio` of a target (`gui_actuar` arguments) once the window
+    is open: a form that vetoes its tabs until it is complete (`TPVModuleForm`) needs
+    it filled in memory first. An error text, or None."""
+    for paso in objetivo.preludio:
+        r = c.tool("gui_actuar", paso)
+        if r.get("error") or r.get("jsonrpc_error"):
+            return f"the preludio step {paso.get('accion')} failed: {str(r)[:200]}"
+    return None
+
+
 def _medido(c: Cliente, objetivo: Objetivo, botones: bool) -> Json | str:
     """Measure one target while its window is open: the measurement, or an error text.
 
@@ -33,6 +44,9 @@ def _medido(c: Cliente, objetivo: Objetivo, botones: bool) -> Json | str:
     `objetivo`, so a target whose chain loads none may close those and no others.
     """
     fallo = abrir(c, objetivo)
+    if fallo:
+        return fallo
+    fallo = _preludio(c, objetivo)
     if fallo:
         return fallo
     medida = inventariar(c, objetivo.ventana)
