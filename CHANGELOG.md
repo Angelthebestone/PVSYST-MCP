@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-07
+
 ### Fixed
 - **`medir_proyectos` compares a project window's whole name and reads the loader's answers.**
   `_patron` matched «Proyecto Planta 2» for `Planta` and «Proyecto Copia (_DEMO_Commercial)» for

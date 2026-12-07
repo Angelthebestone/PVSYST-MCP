@@ -1,6 +1,6 @@
 [package]
 name = "pvsyst-mcp"
-version = "0.3.0"
+version = "1.0.0"
 edition = "2021"
 rust-version = "1.88"
 description = "MCP server that operates PVsyst 8.1 through its data files, its CLI and its GUI (no PVsyst code, no simulation engine reimplementation)."
